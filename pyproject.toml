@@ -1,0 +1,148 @@
+# see documentation, e.g.
+# - https://packaging.python.org/en/latest/specifications/declaring-project-metadata/#declaring-project-metadata
+# - https://setuptools.pypa.io/en/latest/userguide/pyproject_config.html
+# - https://www.python.org/dev/peps/pep-0621/
+
+[build-system]
+requires = ["setuptools>=64.0.0", "setuptools-scm", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+authors = [
+    { name = "Lourens Veen", email = "l.veen@esciencecenter.nl" }
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = []
+description = "A framework for coupling native simulation codes through a Python script"
+keywords = ["multiphysics","multiscale","model coupling","simulation"]
+license = {file = "LICENSE"}
+name = "museborg"
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.11"
+version = "0.1.0"
+
+[project.optional-dependencies]
+dev = [
+    "build",  # build is not only used in publishing (below), but also in the template's test suite
+    "coverage [toml]",
+    "mypy",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "sphinx",
+    "sphinx_rtd_theme",
+    "sphinx-autoapi",
+]
+docs = [
+    "sphinx",
+    "sphinx_rtd_theme",
+    "sphinx-autoapi",
+]
+publishing = [
+    "build",
+    "twine",
+    "wheel",
+]
+
+[project.urls]
+Repository = "https://github.com/LourensVeen/museborg"
+Issues = "https://github.com/LourensVeen/museborg/issues"
+Changelog = "https://github.com/LourensVeen/museborg/CHANGELOG.md"
+ReadTheDocs = "https://museborg.readthedocs.io"
+
+[tool.mypy]
+files = ["src/museborg/**/*.py"]
+mypy_path = "src"
+
+warn_unused_configs = true
+disallow_untyped_calls = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_decorators = true
+
+check_untyped_defs  = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+
+[tool.pytest.ini_options]
+testpaths = ["src/museborg"]
+
+[tool.coverage.run]
+branch = true
+source = ["src/museborg"]
+command_line = "-m pytest"
+
+[tool.tox]
+legacy_tox_ini = """
+[tox]
+envlist = py311,py312,py313,py314,py315
+skip_missing_interpreters = true
+
+[testenv]
+description = Run tests and linters
+commands =
+    mypy
+    coverage run -m pytest {posargs}
+    coverage report -m
+    ruff check
+    ruff format --check
+
+extras = dev
+
+[testenv:docs]
+description = Build documentation using Sphinx
+commands = sphinx-build docs docs/build -bhtml
+extras = dev
+
+"""
+
+[tool.ruff]
+line-length = 120
+output-format = "concise"
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+# Enable Pyflakes `E` and `F` codes by default.
+select = ["ALL"]
+ignore = [
+    "ANN204", # Missing return type annotation for special (dunder) method
+    "CPY001", # Missing copyright statement at top of file
+    "FBT",    # Using boolean function arguments
+    "TD",     # TODOs
+    "FIX001", # Resolve FIXMEs
+    "FIX002", # Resolve TODOs
+    # No docstrings required in the following cases
+    "D100", # Missing module docstring
+    "D104", # Missing public package docstring
+    "D105", # Missing docstring in magic method
+]
+pydocstyle.convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests can ignore a few extra rules
+"src/museborg/**/tests/**.py" = [
+    "ANN201", # Missing return type annotation for public function
+    "PT011",  # Missing `match` parameter in `pytest.raises()`
+    "S101",   # Use of assert is detected
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["museborg"]
+

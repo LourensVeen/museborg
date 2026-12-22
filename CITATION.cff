@@ -1,0 +1,16 @@
+# YAML 1.2
+---
+cff-version: "1.2.0"
+title: "museborg"
+authors:
+  - family-names: Veen
+    given-names: Lourens
+    orcid: "https://orcid.org/0000-0002-6311-1168"
+version: "0.1.0"
+repository-code: "https://github.com/LourensVeen/museborg"
+keywords:
+  - "multiphysics"
+  - "multiscale"
+  - "model coupling"
+  - "simulation"
+message: "If you use this software, please cite it using these metadata."
