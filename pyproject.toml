@@ -4,7 +4,7 @@
 # - https://www.python.org/dev/peps/pep-0621/
 
 [build-system]
-requires = ["setuptools>=64.0.0", "setuptools-scm", "wheel"]
+requires = ["setuptools>=77.0.3", "setuptools-scm", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -27,7 +27,8 @@ classifiers = [
 dependencies = []
 description = "A framework for coupling native simulation codes through a Python script"
 keywords = ["multiphysics","multiscale","model coupling","simulation"]
-license = {file = "LICENSE"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 name = "museborg"
 readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.11"
