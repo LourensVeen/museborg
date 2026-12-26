@@ -31,7 +31,7 @@ license = {file = "LICENSE"}
 name = "museborg"
 readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.11"
-version = "0.1.0"
+dynamic = ["version"]
 
 [project.optional-dependencies]
 dev = [
@@ -105,7 +105,7 @@ extras = dev
 
 [testenv:docs]
 description = Build documentation using Sphinx
-commands = sphinx-build docs docs/build -bhtml
+commands = sphinx-build -c docs docs/source docs/build -bhtml
 extras = dev
 
 """

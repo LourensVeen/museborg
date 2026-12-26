@@ -5,6 +5,20 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 #
 
+def get_version():
+    version = "develop"
+    try:
+        # readthedocs installs the package first
+        import museborg
+        version = museborg.__version__
+    except ImportError:
+        import subprocess
+        result = subprocess.run(['git', 'describe'], capture_output=True)
+        if result.returncode == 0:
+            version = result.stdout.decode('utf-8').strip()
+    return version
+
+
 # -- Path setup --------------------------------------------------------------
 
 # If extensions (or modules to document with autodoc) are in another directory,
@@ -17,18 +31,18 @@
 
 # -- Project information -----------------------------------------------------
 
-project = u"museborg"
-copyright = u"2026-12-22 15:29:54, Netherlands eScience Center"
-author = u"Lourens Veen"
+project = "museborg"
+copyright = "2026 Netherlands eScience Center"
+author = "Lourens Veen"
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
 # built documents.
 #
 # The short X.Y version.
-version = "0.1.0"
+version = get_version()
 # The full version, including alpha/beta/rc tags.
-release = version
+release = get_version()
 
 # -- General configuration ------------------------------------------------
 
@@ -60,7 +74,7 @@ todo_include_todos = False
 
 # -- Use autoapi.extension to run sphinx-apidoc -------
 
-autoapi_dirs = ['../src/museborg']
+autoapi_dirs = ['../../src/museborg']
 
 # -- Options for HTML output ----------------------------------------------
 

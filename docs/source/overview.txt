@@ -1,0 +1,2 @@
+Museborg is a Python-to-native interface and orchestration engine for coupled simulations. You connect simulation codes written in C++ (and in the future other languages) to Museborg, after which you can run and connect them from a Python script. The native codes are compiled into executables, and can use MPI internally.
+

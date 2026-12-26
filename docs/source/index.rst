@@ -7,6 +7,8 @@
 Welcome to museborg's documentation!
 ====================================
 
+.. include:: overview.txt
+
 .. toctree::
   :maxdepth: 2
   :caption: Contents:
