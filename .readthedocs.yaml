@@ -1,0 +1,32 @@
+# Read the Docs configuration file
+# See https://docs.readthedocs.io/en/stable/config-file/v2.html for details
+version: 2
+
+# Install the package before building so we can get the version
+python:
+  install:
+    - method: pip
+      path: .
+      extra_requirements:
+        - docs
+
+sphinx:
+  configuration: docs/conf.py
+
+build:
+  os: ubuntu-lts-latest
+  tools:
+    python: "3.14"
+  jobs:
+    # https://github.com/readthedocs/readthedocs.org/issues/10715
+    post_checkout:
+      - git fetch --tags
+      - echo "$READTHEDOCS_REPOSITORY_PATH"
+      - echo "$PWD"
+      - ls -la
+    build:
+      html:
+        - python -m sphinx -T -j auto -b html -c docs -D language=$READTHEDOCS_LANGUAGE docs/source $READTHEDOCS_OUTPUT/html
+    pre_install:
+      - git update-index --assume-unchanged docs/conf.py
+
