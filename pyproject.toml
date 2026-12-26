@@ -112,7 +112,7 @@ extras = dev
 """
 
 [tool.ruff]
-line-length = 120
+line-length = 88
 output-format = "concise"
 extend-exclude = ["docs"]
 
@@ -124,6 +124,7 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 select = ["ALL"]
 ignore = [
     "ANN204", # Missing return type annotation for special (dunder) method
+    "COM812", # Missing trailing comma
     "CPY001", # Missing copyright statement at top of file
     "FBT",    # Using boolean function arguments
     "TD",     # TODOs
@@ -133,13 +134,15 @@ ignore = [
     "D100", # Missing module docstring
     "D104", # Missing public package docstring
     "D105", # Missing docstring in magic method
+    "PLR2004", # Magic value used in comparison
+    "S101", # Use of assert detected
 ]
 pydocstyle.convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
 # Tests can ignore a few extra rules
 "src/museborg/**/tests/**.py" = [
-    "ANN201", # Missing return type annotation for public function
+    "D103",   # Missing docstring in public function
     "PT011",  # Missing `match` parameter in `pytest.raises()`
     "S101",   # Use of assert is detected
 ]
